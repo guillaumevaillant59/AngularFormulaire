@@ -1,0 +1,35 @@
+<body>
+    <form [formGroup]="user" (ngSubmit)="onSubmit()">
+        <div>
+            <label for="name">Name:</label>
+            <input id="name" formControlName="name" type="text" placeholder="name"/>
+        </div>
+        @if (subbmitted && form['name'].invalid) {
+            <div>
+                <span class="error">Name is required and must be at least 3 characters long.</span>
+            </div>
+        }
+
+        <div>
+            <label for="email">Email:</label>
+            <input id="email" formControlName="email" type="email" placeholder="email"/>
+        </div>
+        @if (subbmitted && form['email'].invalid) {
+            <div>
+                <span class="error">Please enter a valid email address.</span>
+            </div>
+        }
+
+        <div>
+            <label for="age">Age:</label>
+            <input id="age" formControlName="age" type="number" placeholder="age"/>
+        </div>
+        @if (subbmitted && form['age'].invalid) {
+            <div>
+                <span class="error">Age is required and must be at least 18.</span>
+            </div>
+        }
+
+        <button type="submit" [disabled]="user.invalid">Submit</button>
+    </form>
+</body>
