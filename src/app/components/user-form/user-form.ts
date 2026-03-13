@@ -38,7 +38,7 @@ export class UserForm {
   onSubmit() : void{
     this.subbmitted = true;
     if(this.user.valid) {
-      this.onUserAdded.emit(this.user.value);
+      this.onUserAdded.emit({ ...this.user.value, id: Date.now() });
       this.resetForm();
     }else {
       console.log('Form is invalid');

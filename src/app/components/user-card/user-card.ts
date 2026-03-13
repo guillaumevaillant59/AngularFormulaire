@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output,EventEmitter } from '@angular/core';
 import User from '../../models/user.model';
 
 @Component({
@@ -9,4 +9,10 @@ import User from '../../models/user.model';
 })
 export class UserCard {
   @Input() user!: User;
+
+  @Output() deleteUser = new EventEmitter<number>();
+
+  onDelete() {
+    this.deleteUser.emit(this.user.id);
+  }
 }

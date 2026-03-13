@@ -20,8 +20,9 @@ export class RegisterPage {
   get registeredUsers() {
     return this.users;
   }
-  deleteUser(index: number) {
-    this.users.splice(index, 1);
+
+  deleteUser(userId: number) {
+    this.users = this.users.filter(user => user.id !== userId);
   }
 
 }

@@ -1,7 +1,6 @@
 <app-user-form (onUserAdded)="onRegister($event)"></app-user-form>
 @for (item of users; track $index) {
-  <app-user-card [user]="item"></app-user-card>
-  <button (click)="deleteUser($index)">Supprimer</button>
+  <app-user-card [user]="item" (deleteUser)="deleteUser($event)"></app-user-card>
 }@empty {
     <p>Aucun utilisateur enregistré.</p>
 }
