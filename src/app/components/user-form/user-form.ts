@@ -1,5 +1,6 @@
-import { Component, EventEmitter, output, Output } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import User from '../../models/user.model';
 
 @Component({
   selector: 'app-user-form',
@@ -8,11 +9,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
   styleUrl: './user-form.css',
 })
 export class UserForm {
-  userCreated = output<any>()
-  
-  
-
-  onUserAdded : EventEmitter<any> = new EventEmitter();
+  @Output() onUserAdded: EventEmitter<User> = new EventEmitter<User>();
 
   
   user: FormGroup;
@@ -37,12 +34,17 @@ export class UserForm {
 
   onSubmit() : void{
     this.submitted = true;
-    if(this.user.invalid) {
-      this.user.markAllAsTouched();
-    return;
+    if(this.user.valid) {
+      const user: User = {
+        id: Date.now(),
+        name: this.user.value.name,
+        email: this.user.value.email,
+        age: this.user.value.age
+      };
+      this.onUserAdded.emit(user);
+      this.resetForm();
     }
-    this.onUserAdded.emit({ ...this.user.value, id: Date.now() });
-    this.resetForm();
+    
     
   }
 
