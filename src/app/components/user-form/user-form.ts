@@ -8,9 +8,9 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
   styleUrl: './user-form.css',
 })
 export class UserForm {
-  userCreated = output()
+  userCreated = output<any>()
   
-  @Output()
+  
 
   onUserAdded : EventEmitter<any> = new EventEmitter();
 
@@ -27,22 +27,23 @@ export class UserForm {
 
   
 
-  subbmitted = false;
+  submitted = false;
 
 
   private resetForm() : void {
     this.user.reset();
-    this.subbmitted = false;
+    this.submitted = false;
   }
 
   onSubmit() : void{
-    this.subbmitted = true;
-    if(this.user.valid) {
-      this.onUserAdded.emit({ ...this.user.value, id: Date.now() });
-      this.resetForm();
-    }else {
-      console.log('Form is invalid');
+    this.submitted = true;
+    if(this.user.invalid) {
+      this.user.markAllAsTouched();
+    return;
     }
+    this.onUserAdded.emit({ ...this.user.value, id: Date.now() });
+    this.resetForm();
+    
   }
 
   get form() {
